@@ -1,0 +1,120 @@
+:host {
+  position: relative;
+  display: block;
+  height: 100%;
+  min-height: 0;
+  background: #f8f9fb;
+}
+
+f-flow {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.node {
+  position: relative;
+  width: 210px;
+  padding: 0.5rem 0.65rem 0.6rem;
+  background: #fff;
+  border: 1px solid #d0d5dd;
+  border-top: 4px solid var(--kind-color);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  font-size: 0.8rem;
+  cursor: move;
+  transition: box-shadow 0.2s, border-color 0.2s;
+
+  &.kind-trigger { --kind-color: #2f9e44; }
+  &.kind-agent { --kind-color: #6741d9; width: 240px; }
+  &.kind-tool { --kind-color: #1c7ed6; width: 190px; }
+
+  &.f-selected { box-shadow: 0 0 0 2px #339af0; }
+  &.invalid {
+    border-color: #e03131;
+    border-top-color: #e03131;
+    box-shadow: 0 0 0 1px #e03131;
+  }
+
+  &.run-running {
+    box-shadow: 0 0 0 3px #fab005, 0 0 16px rgba(250, 176, 5, 0.6);
+    animation: pulse 1s ease-in-out infinite;
+  }
+  &.run-done { box-shadow: 0 0 0 2px #40c057; }
+  &.run-error { box-shadow: 0 0 0 3px #e03131; }
+}
+
+@keyframes pulse {
+  50% { box-shadow: 0 0 0 5px rgba(250, 176, 5, 0.5), 0 0 24px rgba(250, 176, 5, 0.8); }
+}
+
+.node-head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+.node-head .title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.node-id { font-size: 0.65rem; color: #98a2b3; font-weight: 400; }
+.node-sub {
+  margin-top: 0.2rem;
+  color: #667085;
+  font-size: 0.7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calls { position: absolute; top: -10px; right: -8px; font-size: 0.65rem; }
+
+// The Foblex theme styles .f-connector with higher specificity; win explicitly.
+.node .port.f-connector {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #98a2b3;
+  background: #98a2b3;
+}
+.node .port.f-connector.port-flow { background: #495057; }
+.node .port.f-connector.port-tool { background: #1c7ed6; border-radius: 3px; }
+.node .port.f-connector.f-connector-connectable { box-shadow: 0 0 0 3px #74c0fc; }
+.port-in.port-flow { left: -8px; top: calc(50% - 7px); }
+.port-out.port-flow { right: -8px; top: calc(50% - 7px); }
+.port-in.port-tool { top: -9px; left: calc(50% - 7px); }
+.port-out.port-tool { bottom: -9px; left: calc(50% - 7px); }
+.port-label {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  color: #1c7ed6;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.canvas-tools {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  gap: 0.25rem;
+}
+.toast-msg {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+}
+.empty-hint {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #667085;
+  font-size: 0.9rem;
+  pointer-events: none;
+}

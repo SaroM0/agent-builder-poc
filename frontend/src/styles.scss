@@ -1,0 +1,35 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-size: 15px;
+}
+
+// Foblex connection internals are not reachable from component-scoped CSS.
+.f-connection {
+  .f-connection-path {
+    stroke: #868e96;
+    stroke-width: 2;
+  }
+  &.conn-tool .f-connection-path {
+    stroke: #1c7ed6;
+    stroke-dasharray: 6 4;
+  }
+  &.conn-active .f-connection-path {
+    stroke: #f59f00;
+    stroke-width: 3;
+    stroke-dasharray: 8 6;
+    animation: conn-flow 0.6s linear infinite;
+  }
+  &.f-selected .f-connection-path {
+    stroke: #339af0;
+    stroke-width: 3;
+  }
+}
+
+@keyframes conn-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}

@@ -1,0 +1,31 @@
+[project]
+name = "agent-builder-backend"
+version = "0.1.0"
+description = "Agent Builder PoC — FastAPI + Strands Agents backend"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.168.1",
+    "jsonschema==4.26.0",
+    "sqlmodel==0.0.50",
+    "sse-starlette==4.0.1",
+    # Pinned on purpose: everything Strands-specific lives in app/runtime + app/catalog.
+    "strands-agents[anthropic,ollama]==1.70.0",
+    "uvicorn[standard]==0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

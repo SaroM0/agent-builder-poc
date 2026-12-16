@@ -1,0 +1,91 @@
+<header class="toolbar">
+  <strong class="brand">Agent Builder <small>PoC</small></strong>
+
+  <input
+    class="form-control form-control-sm name-input"
+    [value]="store.name()"
+    (input)="store.name.set($any($event.target).value); store.dirty.set(true)"
+    aria-label="Nombre del agente"
+    data-testid="agent-name"
+  />
+
+  <button class="btn btn-sm btn-primary" (click)="persistence.save()" [disabled]="persistence.saving()" data-testid="save">
+    {{ persistence.saving() ? 'Guardando…' : 'Guardar' }}
+  </button>
+  @if (store.dirty()) {
+    <span class="badge text-bg-warning">sin guardar</span>
+  } @else if (persistence.status(); as s) {
+    <span class="badge" [class.text-bg-success]="s.kind === 'ok'" [class.text-bg-danger]="s.kind === 'error'">{{ s.text }}</span>
+  }
+  @if (store.dirty() && persistence.status()?.kind === 'error') {
+    <span class="badge text-bg-danger">{{ persistence.status()?.text }}</span>
+  }
+
+  <span class="spacer"></span>
+
+  <select
+    class="form-select form-select-sm w-auto"
+    (change)="openAgent($any($event.target).value); $any($event.target).value = ''"
+    aria-label="Abrir agente"
+  >
+    <option value="">Abrir agente…</option>
+    @for (a of persistence.agents(); track a.id) {
+      <option [value]="a.id">{{ a.name }} ({{ a.id }})</option>
+    }
+  </select>
+  <select
+    class="form-select form-select-sm w-auto"
+    (change)="loadExample(+$any($event.target).value); $any($event.target).value = ''"
+    aria-label="Cargar ejemplo"
+  >
+    <option value="">Ejemplos…</option>
+    @for (ex of examples; track $index) {
+      <option [value]="$index">{{ ex.label }}</option>
+    }
+  </select>
+  <button class="btn btn-sm btn-outline-secondary" (click)="newAgent()">Nuevo</button>
+  @if (store.agentId()) {
+    <button class="btn btn-sm btn-outline-danger" (click)="deleteAgent()" title="Eliminar agente">🗑</button>
+  }
+</header>
+
+@if (store.globalIssues().length) {
+  <div class="alert alert-danger issues m-0 rounded-0 py-1 small">
+    @for (i of store.globalIssues(); track $index) {
+      <div>{{ i.message }}</div>
+    }
+  </div>
+}
+
+<main class="layout">
+  <app-palette class="palette" />
+  <app-flow-canvas class="canvas" />
+  <aside class="side">
+    <nav class="nav nav-tabs nav-fill small">
+      <button class="nav-link" [class.active]="tab() === 'config'" (click)="tab.set('config')">Configuración</button>
+      <button class="nav-link" [class.active]="tab() === 'run'" (click)="tab.set('run')" data-testid="tab-run">
+        Prueba
+        @if (run.running()) {
+          <span class="spinner-grow spinner-grow-sm text-warning"></span>
+        }
+      </button>
+      <button class="nav-link" [class.active]="tab() === 'json'" (click)="tab.set('json')">JSON</button>
+    </nav>
+    <div class="side-body">
+      @switch (tab()) {
+        @case ('config') {
+          <app-config-panel />
+        }
+        @case ('run') {
+          <app-run-panel />
+        }
+        @case ('json') {
+          <div class="json-view">
+            <button class="btn btn-sm btn-outline-secondary mb-2" (click)="copyJson()">Copiar</button>
+            <pre data-testid="definition-json">{{ store.definition() | json }}</pre>
+          </div>
+        }
+      }
+    </div>
+  </aside>
+</main>
