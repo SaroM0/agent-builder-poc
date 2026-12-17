@@ -44,8 +44,8 @@ import { RunStateService } from './run-state.service';
         }
       } @empty {
         <p class="small text-body-secondary">
-          Escribe una petición para probar el agente. Con el modelo <code>demo</code> (sin LLM) las herramientas
-          se eligen por palabras clave, p. ej. «Busca ideas sobre energía y etiquétalas».
+          Type a request to test the agent. With the <code>demo</code> model (no LLM) tools are picked by
+          keyword, e.g. "Search ideas about energy and tag them".
         </p>
       }
     </div>
@@ -62,14 +62,14 @@ import { RunStateService } from './run-state.service';
       ></textarea>
       <div class="d-flex gap-1 mt-1">
         @if (run.running()) {
-          <button type="button" class="btn btn-sm btn-outline-danger flex-grow-1" (click)="stop()">Detener</button>
+          <button type="button" class="btn btn-sm btn-outline-danger flex-grow-1" (click)="stop()">Stop</button>
         } @else {
           <button type="submit" class="btn btn-sm btn-primary flex-grow-1" data-testid="run-send">
-            {{ store.dirty() || !store.agentId() ? 'Guardar y ejecutar' : 'Ejecutar' }}
+            {{ store.dirty() || !store.agentId() ? 'Save and run' : 'Run' }}
           </button>
         }
         <button type="button" class="btn btn-sm btn-outline-secondary" (click)="run.clear()" [disabled]="run.running()">
-          Limpiar
+          Clear
         </button>
       </div>
     </form>
@@ -88,7 +88,7 @@ export class RunPanelComponent {
 
   protected readonly placeholder = computed(() => {
     const trigger = this.store.nodes().find((n) => n.kind === 'trigger');
-    return String(trigger?.config['placeholder'] ?? 'Escribe tu petición…');
+    return String(trigger?.config['placeholder'] ?? 'Type your request…');
   });
 
   constructor() {
@@ -116,7 +116,7 @@ export class RunPanelComponent {
     } catch (err) {
       if (err instanceof DefinitionInvalidError) {
         this.store.serverIssues.set(err.issues);
-        this.run.apply({ event: 'error', data: { message: `No se puede ejecutar: ${err.message}` } });
+        this.run.apply({ event: 'error', data: { message: `Cannot run: ${err.message}` } });
       } else if ((err as Error).name !== 'AbortError') {
         this.run.apply({ event: 'error', data: { message: String(err) } });
       }

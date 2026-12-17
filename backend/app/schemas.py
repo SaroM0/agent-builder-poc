@@ -139,7 +139,7 @@ class RunRequest(ApiModel):
 
 
 class PingRequest(ApiModel):
-    message: str = "Hola"
+    message: str = "Hello"
     model: str = "default"
 
 

@@ -26,16 +26,16 @@ async def collect(flow, prompt):
 async def test_compile_binds_config_and_hides_it_from_llm(sample):
     sample["nodes"][2]["config"]["limit"] = 2
     factory, models = scripted({"n2": [
-        {"tool": "ideas_search", "input": {"query": "energía"}},
+        {"tool": "ideas_search", "input": {"query": "energy"}},
         "ok",
     ]})
     flow = compile_definition(AgentDefinition.model_validate(sample), model_factory=factory)
     assert flow.kind == "single"
     assert flow.tool_nodes == {("n2", "ideas_search"): "n3", ("n2", "ideas_tag"): "n4"}
 
-    events = await collect(flow, "busca")
+    events = await collect(flow, "search")
     first_call = models["n2"].calls[0]
-    assert first_call["system_prompt"] == "Clasifica la idea y detecta duplicados"
+    assert first_call["system_prompt"] == "Classify the idea and detect duplicates"
     search_spec = next(s for s in first_call["tool_specs"] if s["name"] == "ideas_search")
     assert set(search_spec["inputSchema"]["json"]["properties"]) == {"query"}  # no challenge/limit
 
@@ -47,13 +47,13 @@ async def test_compile_binds_config_and_hides_it_from_llm(sample):
 
 
 async def test_event_order_and_text(sample):
-    factory, _ = scripted({"n2": [["Voy a buscar. ", {"tool": "ideas_search", "input": {"query": "solar"}}], "Hecho"]})
+    factory, _ = scripted({"n2": [["Searching. ", {"tool": "ideas_search", "input": {"query": "solar"}}], "Done"]})
     flow = compile_definition(AgentDefinition.model_validate(sample), model_factory=factory)
     events = await collect(flow, "x")
     names = [n for n, _ in events if n != "text"]
     assert names == ["agent_start", "tool_call", "tool_result", "agent_end", "done"]
     text = "".join(p["text"] for n, p in events if n == "text")
-    assert text == "Voy a buscar. Hecho"
+    assert text == "Searching. Done"
     call = next(p for n, p in events if n == "tool_call")
     assert call == {**call, "nodeId": "n3", "name": "ideas_search", "input": {"query": "solar"}}
 
@@ -61,23 +61,23 @@ async def test_event_order_and_text(sample):
 async def test_multi_agent_graph(sample):
     sample["nodes"][1]["tools"] = ["n3"]
     sample["nodes"].append({"id": "n5", "type": "agent.llm", "version": 1,
-                            "config": {"instructions": "Etiqueta"}, "tools": ["n4"]})
+                            "config": {"instructions": "Tag"}, "tools": ["n4"]})
     sample["edges"].append({"from": "n2:out", "to": "n5:in"})
     factory, models = scripted({
-        "n2": [{"tool": "ideas_search", "input": {"query": "energía"}}, "Encontré idea-1"],
-        "n5": [{"tool": "ideas_tag", "input": {"idea_ids": ["idea-1"]}}, "Etiquetada"],
+        "n2": [{"tool": "ideas_search", "input": {"query": "energy"}}, "Found idea-1"],
+        "n5": [{"tool": "ideas_tag", "input": {"idea_ids": ["idea-1"]}}, "Tagged"],
     })
     flow = compile_definition(AgentDefinition.model_validate(sample), model_factory=factory)
     assert flow.kind == "graph" and flow.entry_ids == ["n2"]
-    events = await collect(flow, "busca y etiqueta")
+    events = await collect(flow, "search and tag")
     starts = [p["nodeId"] for n, p in events if n == "agent_start"]
     assert starts == ["n2", "n5"]
     calls = [(p["agentNodeId"], p["nodeId"]) for n, p in events if n == "tool_call"]
     assert calls == [("n2", "n3"), ("n5", "n4")]
-    assert events[-1][1]["output"] == "Etiquetada"
+    assert events[-1][1]["output"] == "Tagged"
     # The downstream agent receives the upstream output.
     downstream_input = json.dumps(models["n5"].calls[0]["messages"], ensure_ascii=False)
-    assert "Encontré idea-1" in downstream_input
+    assert "Found idea-1" in downstream_input
 
 
 def test_compile_requires_trigger_connection(sample):
@@ -103,7 +103,7 @@ def test_run_endpoint_with_demo_model(client, sample):
     SENT_EMAILS.clear()
 
     with client.stream("POST", f"/api/agents/{agent_id}/run",
-                       json={"input": "Busca ideas sobre energía y etiquétalas"}) as res:
+                       json={"input": "Search ideas about energy and tag them"}) as res:
         assert res.status_code == 200
         events = _sse(res.read().decode())
 
@@ -111,20 +111,20 @@ def test_run_endpoint_with_demo_model(client, sample):
     assert names[0] == "run" and names[-1] == "done"
     calls = [p for n, p in events if n == "tool_call"]
     assert [(c["name"], c["nodeId"]) for c in calls] == [("ideas_search", "n3"), ("ideas_tag", "n4")]
-    assert calls[0]["input"] == {"query": "energía"}
+    assert calls[0]["input"] == {"query": "energy"}
     tagged = next(p for n, p in events if n == "tool_result" and p["name"] == "ideas_tag")["output"]
-    assert all("energía" in t["tags"] for t in tagged)
+    assert all("energy" in t["tags"] for t in tagged)
     assert not SENT_EMAILS  # not requested in the prompt -> the demo model does not call it
 
     runs = client.get(f"/api/agents/{agent_id}/runs").json()
     assert runs[0]["status"] == "done"
-    assert runs[0]["input"] == "Busca ideas sobre energía y etiquétalas"
+    assert runs[0]["input"] == "Search ideas about energy and tag them"
     assert [c["name"] for c in runs[0]["toolCalls"]] == ["ideas_search", "ideas_tag"]
-    assert runs[0]["output"].startswith("Listo")
+    assert runs[0]["output"].startswith("Done")
 
 
 def test_run_endpoint_rejects_unrunnable(client, sample):
     sample["edges"] = []
     agent_id = client.post("/api/agents", json=sample).json()["id"]
-    res = client.post(f"/api/agents/{agent_id}/run", json={"input": "hola"})
+    res = client.post(f"/api/agents/{agent_id}/run", json={"input": "hello"})
     assert res.status_code == 422

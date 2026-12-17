@@ -62,12 +62,12 @@ describe('GraphStore', () => {
 
     expect(store.connect('n1:out', 'n3:agent')).toMatch(/flow → tool/);
     expect(store.connect('n1:out', 'n2:in')).toBeNull();
-    expect(store.connect('n1:out', 'n2:in')).toMatch(/ya existe/);
+    expect(store.connect('n1:out', 'n2:in')).toMatch(/already exists/);
     expect(store.connect('n2:tools', 'n3:agent')).toBeNull();
-    expect(store.connect('n4:tools', 'n3:agent')).toMatch(/ya está conectada/);
+    expect(store.connect('n4:tools', 'n3:agent')).toMatch(/already attached/);
     expect(store.connect('n2:out', 'n4:in')).toBeNull();
-    expect(store.connect('n4:out', 'n2:in')).toMatch(/ciclo/);
-    expect(store.connect('n2:out', 'n2:in')).toMatch(/consigo mismo/);
+    expect(store.connect('n4:out', 'n2:in')).toMatch(/cycle/);
+    expect(store.connect('n2:out', 'n2:in')).toMatch(/itself/);
 
     expect(store.definition().nodes.find((n) => n.id === 'n2')?.tools).toEqual(['n3']);
     expect(store.definition().edges).toEqual([
@@ -80,8 +80,8 @@ describe('GraphStore', () => {
     store.addNode(d('agent.llm'), { x: 0, y: 0 });
     store.addNode(d('ideas.search'), { x: 0, y: 0 });
     store.connect('n1:tools', 'n2:agent');
-    expect(store.problems().get('n1')).toEqual(['instructions es obligatorio']);
-    store.updateConfig('n1', { instructions: 'hola' });
+    expect(store.problems().get('n1')).toEqual(['instructions is required']);
+    store.updateConfig('n1', { instructions: 'hello' });
     expect(store.problems().has('n1')).toBe(false);
     store.removeNode('n2');
     expect(store.connections()).toEqual([]);

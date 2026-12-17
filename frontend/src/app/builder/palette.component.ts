@@ -13,17 +13,17 @@ import { ToolCatalogService } from '../core/tool-catalog.service';
       <input
         class="form-control form-control-sm"
         type="search"
-        placeholder="Buscar herramientas…"
+        placeholder="Search tools…"
         [value]="catalog.query()"
         (input)="catalog.query.set($any($event.target).value)"
       />
       @if (catalog.catalogVersion(); as v) {
-        <small class="text-body-secondary">catálogo {{ v }}</small>
+        <small class="text-body-secondary">catalog {{ v }}</small>
       }
     </div>
 
     @if (catalog.loading()) {
-      <p class="text-body-secondary p-2">Cargando…</p>
+      <p class="text-body-secondary p-2">Loading…</p>
     }
     @if (catalog.error(); as err) {
       <div class="alert alert-danger m-2 p-2 small">{{ err }}</div>
@@ -51,10 +51,10 @@ import { ToolCatalogService } from '../core/tool-catalog.service';
       </section>
     } @empty {
       @if (!catalog.loading()) {
-        <p class="text-body-secondary p-2 small">Sin resultados</p>
+        <p class="text-body-secondary p-2 small">No results</p>
       }
     }
-    <p class="hint">Arrastra los elementos al lienzo.</p>
+    <p class="hint">Drag items onto the canvas.</p>
   `,
   styles: `
     :host { display: flex; flex-direction: column; gap: .25rem; overflow-y: auto; padding: .5rem; }

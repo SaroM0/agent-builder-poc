@@ -44,7 +44,7 @@ export class ToolCatalogService {
       } while (cursor);
       this.items.set(all);
     } catch (e) {
-      this.error.set('No se pudo cargar el catálogo. ¿Está el backend en marcha?');
+      this.error.set('Could not load the catalog. Is the backend running?');
       console.error(e);
     } finally {
       this.loading.set(false);

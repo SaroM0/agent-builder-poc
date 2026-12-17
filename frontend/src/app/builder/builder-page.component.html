@@ -5,15 +5,15 @@
     class="form-control form-control-sm name-input"
     [value]="store.name()"
     (input)="store.name.set($any($event.target).value); store.dirty.set(true)"
-    aria-label="Nombre del agente"
+    aria-label="Agent name"
     data-testid="agent-name"
   />
 
   <button class="btn btn-sm btn-primary" (click)="persistence.save()" [disabled]="persistence.saving()" data-testid="save">
-    {{ persistence.saving() ? 'Guardando…' : 'Guardar' }}
+    {{ persistence.saving() ? 'Saving…' : 'Save' }}
   </button>
   @if (store.dirty()) {
-    <span class="badge text-bg-warning">sin guardar</span>
+    <span class="badge text-bg-warning">unsaved</span>
   } @else if (persistence.status(); as s) {
     <span class="badge" [class.text-bg-success]="s.kind === 'ok'" [class.text-bg-danger]="s.kind === 'error'">{{ s.text }}</span>
   }
@@ -26,9 +26,9 @@
   <select
     class="form-select form-select-sm w-auto"
     (change)="openAgent($any($event.target).value); $any($event.target).value = ''"
-    aria-label="Abrir agente"
+    aria-label="Open agent"
   >
-    <option value="">Abrir agente…</option>
+    <option value="">Open agent…</option>
     @for (a of persistence.agents(); track a.id) {
       <option [value]="a.id">{{ a.name }} ({{ a.id }})</option>
     }
@@ -36,16 +36,16 @@
   <select
     class="form-select form-select-sm w-auto"
     (change)="loadExample(+$any($event.target).value); $any($event.target).value = ''"
-    aria-label="Cargar ejemplo"
+    aria-label="Load example"
   >
-    <option value="">Ejemplos…</option>
+    <option value="">Examples…</option>
     @for (ex of examples; track $index) {
       <option [value]="$index">{{ ex.label }}</option>
     }
   </select>
-  <button class="btn btn-sm btn-outline-secondary" (click)="newAgent()">Nuevo</button>
+  <button class="btn btn-sm btn-outline-secondary" (click)="newAgent()">New</button>
   @if (store.agentId()) {
-    <button class="btn btn-sm btn-outline-danger" (click)="deleteAgent()" title="Eliminar agente">🗑</button>
+    <button class="btn btn-sm btn-outline-danger" (click)="deleteAgent()" title="Delete agent">🗑</button>
   }
 </header>
 
@@ -62,9 +62,9 @@
   <app-flow-canvas class="canvas" />
   <aside class="side">
     <nav class="nav nav-tabs nav-fill small">
-      <button class="nav-link" [class.active]="tab() === 'config'" (click)="tab.set('config')">Configuración</button>
+      <button class="nav-link" [class.active]="tab() === 'config'" (click)="tab.set('config')">Config</button>
       <button class="nav-link" [class.active]="tab() === 'run'" (click)="tab.set('run')" data-testid="tab-run">
-        Prueba
+        Test
         @if (run.running()) {
           <span class="spinner-grow spinner-grow-sm text-warning"></span>
         }
@@ -81,7 +81,7 @@
         }
         @case ('json') {
           <div class="json-view">
-            <button class="btn btn-sm btn-outline-secondary mb-2" (click)="copyJson()">Copiar</button>
+            <button class="btn btn-sm btn-outline-secondary mb-2" (click)="copyJson()">Copy</button>
             <pre data-testid="definition-json">{{ store.definition() | json }}</pre>
           </div>
         }

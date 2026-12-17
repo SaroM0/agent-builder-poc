@@ -30,10 +30,10 @@ export class ObjectTypeComponent extends FieldType {}
       @for (f of field.fieldGroup; track $index; let i = $index) {
         <div class="d-flex gap-1 align-items-start array-row">
           <div class="flex-grow-1"><formly-field [field]="f" /></div>
-          <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(i)" title="Quitar">✕</button>
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(i)" title="Remove">✕</button>
         </div>
       }
-      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="add()">+ Añadir</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="add()">+ Add</button>
     </div>
   `,
   styles: `.array-row ::ng-deep .mb-3 { margin-bottom: .35rem !important; }`,
@@ -51,12 +51,12 @@ export const FORMLY_TYPES = [
 ];
 
 export const FORMLY_MESSAGES = [
-  { name: 'required', message: 'Campo obligatorio' },
-  { name: 'type', message: 'Tipo inválido' },
-  { name: 'minLength', message: (_: unknown, f: FormlyFieldConfig) => `Mínimo ${f.props?.minLength} caracteres` },
-  { name: 'maxLength', message: (_: unknown, f: FormlyFieldConfig) => `Máximo ${f.props?.maxLength} caracteres` },
-  { name: 'min', message: (_: unknown, f: FormlyFieldConfig) => `Mínimo ${f.props?.min}` },
-  { name: 'max', message: (_: unknown, f: FormlyFieldConfig) => `Máximo ${f.props?.max}` },
-  { name: 'pattern', message: 'Formato inválido' },
-  { name: 'enum', message: 'Valor no permitido' },
+  { name: 'required', message: 'This field is required' },
+  { name: 'type', message: 'Invalid type' },
+  { name: 'minLength', message: (_: unknown, f: FormlyFieldConfig) => `At least ${f.props?.minLength} characters` },
+  { name: 'maxLength', message: (_: unknown, f: FormlyFieldConfig) => `At most ${f.props?.maxLength} characters` },
+  { name: 'min', message: (_: unknown, f: FormlyFieldConfig) => `Minimum ${f.props?.min}` },
+  { name: 'max', message: (_: unknown, f: FormlyFieldConfig) => `Maximum ${f.props?.max}` },
+  { name: 'pattern', message: 'Invalid format' },
+  { name: 'enum', message: 'Value not allowed' },
 ];

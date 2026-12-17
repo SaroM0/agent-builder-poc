@@ -94,7 +94,7 @@ import { GraphStore } from './graph.store';
                 [title]="p.label ?? p.id"
               >
                 @if (p.dataType === 'tool') {
-                  <span class="port-label">herramientas</span>
+                  <span class="port-label">tools</span>
                 }
               </div>
             }
@@ -104,12 +104,12 @@ import { GraphStore } from './graph.store';
     </f-flow>
 
     <div class="canvas-tools">
-      <button class="btn btn-sm btn-light border" (click)="fit()" title="Ajustar a la pantalla">⤢</button>
+      <button class="btn btn-sm btn-light border" (click)="fit()" title="Fit to screen">⤢</button>
       <button
         class="btn btn-sm btn-light border"
         (click)="store.deleteSelection()"
         [disabled]="!store.selectedNodeId() && !store.selectedConnectionId()"
-        title="Eliminar selección (Supr)"
+        title="Delete selection (Del)"
       >
         🗑
       </button>
@@ -120,8 +120,8 @@ import { GraphStore } from './graph.store';
     }
     @if (!store.nodes().length) {
       <div class="empty-hint">
-        Arrastra un <strong>Disparador manual</strong>, un <strong>Agente LLM</strong> y algunas herramientas.<br />
-        Conecta <em>out → in</em> para el flujo y <em>herramientas → herramienta</em> para darle tools al agente.
+        Drag a <strong>Manual trigger</strong>, an <strong>LLM agent</strong> and some tools.<br />
+        Connect <em>out → in</em> for the flow and <em>tools → tool</em> to give the agent tools.
       </div>
     }
   `,
@@ -145,7 +145,7 @@ export class FlowCanvasComponent {
     const c = node.config;
     if (node.kind === 'agent') {
       const instr = String(c['instructions'] ?? '');
-      return instr ? instr.slice(0, 60) + (instr.length > 60 ? '…' : '') : 'Sin instrucciones';
+      return instr ? instr.slice(0, 60) + (instr.length > 60 ? '…' : '') : 'No instructions';
     }
     const parts = Object.entries(c)
       .filter(([, v]) => v !== '' && v !== null && v !== undefined && typeof v !== 'object')
@@ -158,7 +158,7 @@ export class FlowCanvasComponent {
       const detail = await this.catalog.ensureDetail(ev.data.type, ev.data.version);
       this.store.addNode(detail, { x: ev.rect.x, y: ev.rect.y });
     } catch {
-      this.flash(`No se pudo cargar ${ev.data.type}`);
+      this.flash(`Could not load ${ev.data.type}`);
     }
   }
 

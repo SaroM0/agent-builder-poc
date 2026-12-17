@@ -12,12 +12,12 @@ def test_round_trip(client, sample):
     assert loaded == saved
     assert {k: v for k, v in loaded.items() if k != "id"} == sample
 
-    loaded["name"] = "Renombrado"
+    loaded["name"] = "Renamed"
     loaded["ui"]["positions"]["n1"] = [10, 20]
     updated = client.put(f"/api/agents/{agent_id}", json=loaded)
     assert updated.status_code == 200
     assert client.get(f"/api/agents/{agent_id}").json() == loaded
-    assert client.get("/api/agents").json()[0]["name"] == "Renombrado"
+    assert client.get("/api/agents").json()[0]["name"] == "Renamed"
 
     assert client.delete(f"/api/agents/{agent_id}").status_code == 204
     assert client.get(f"/api/agents/{agent_id}").status_code == 404

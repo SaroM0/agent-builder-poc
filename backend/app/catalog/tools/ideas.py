@@ -13,34 +13,34 @@ CHALLENGE_PROP = {
     "type": "string",
     "title": "Challenge",
     "enum": ["c9", "c12"],
-    "description": "La herramienta siempre busca dentro de este challenge",
+    "description": "The tool always searches inside this challenge",
 }
 
 
 @register(
     type="ideas.search",
     version=1,
-    name="Buscar ideas",
+    name="Search ideas",
     category="Ideas",
     icon="lightbulb",
-    description="Busca ideas similares a una consulta",
+    description="Finds ideas similar to a query",
     config_schema={
         "type": "object",
         "required": ["challenge"],
         "properties": {
             "challenge": CHALLENGE_PROP,
-            "limit": {"type": "integer", "title": "Máximo de resultados", "minimum": 1, "maximum": 50, "default": 10},
+            "limit": {"type": "integer", "title": "Max results", "minimum": 1, "maximum": 50, "default": 10},
         },
     },
-    demo_keywords=("busca", "buscar", "search", "encuentra", "find"),
+    demo_keywords=("search", "find", "look"),
 )
 def make_ideas_search(config: dict[str, Any]):
     @tool(name="ideas_search")
     def search_ideas(query: str) -> list[dict]:
-        """Busca ideas similares a la consulta dentro del challenge configurado.
+        """Search ideas similar to the query inside the configured challenge.
 
         Args:
-            query: Tema o texto a buscar, por ejemplo "energía".
+            query: Topic or text to search for, e.g. "energy".
         """
         return fake_db.search(query, config.get("challenge"), config["limit"])
 
@@ -50,32 +50,32 @@ def make_ideas_search(config: dict[str, Any]):
 @register(
     type="ideas.tag",
     version=1,
-    name="Etiquetar ideas",
+    name="Tag ideas",
     category="Ideas",
     icon="sell",
-    description="Asigna etiquetas de una taxonomía a ideas existentes",
+    description="Assigns tags from a taxonomy to existing ideas",
     config_schema={
         "type": "object",
         "properties": {
             "allowedTags": {
                 "type": "array",
-                "title": "Etiquetas permitidas",
+                "title": "Allowed tags",
                 "items": {"type": "string"},
-                "default": ["energía", "sostenibilidad", "personas", "costos"],
+                "default": ["energy", "sustainability", "people", "costs"],
             },
         },
     },
-    demo_keywords=("etiqueta", "etiquetalas", "etiquetar", "tag", "clasifica"),
+    demo_keywords=("tag", "label", "classify"),
 )
 def make_ideas_tag(config: dict[str, Any]):
     allowed = list(config["allowedTags"])
 
     @tool(name="ideas_tag")
     def tag_ideas(idea_ids: list[str]) -> list[dict]:
-        """Etiqueta ideas usando la taxonomía configurada. Devuelve las etiquetas asignadas a cada idea.
+        """Tag ideas using the configured taxonomy. Returns the tags assigned to each idea.
 
         Args:
-            idea_ids: Identificadores de las ideas a etiquetar, por ejemplo ["idea-1"].
+            idea_ids: Ids of the ideas to tag, e.g. ["idea-1"].
         """
         out = []
         for idea_id in idea_ids:
@@ -92,27 +92,27 @@ def make_ideas_tag(config: dict[str, Any]):
 @register(
     type="ideas.summarize",
     version=1,
-    name="Resumir ideas",
+    name="Summarize ideas",
     category="Ideas",
     icon="summarize",
-    description="Devuelve un resumen corto de una o varias ideas",
+    description="Returns a short summary of one or more ideas",
     config_schema={
         "type": "object",
         "properties": {
-            "maxWords": {"type": "integer", "title": "Máximo de palabras", "minimum": 5, "maximum": 200, "default": 25},
+            "maxWords": {"type": "integer", "title": "Max words", "minimum": 5, "maximum": 200, "default": 25},
         },
     },
-    demo_keywords=("resume", "resumen", "resumelas", "summarize", "summary"),
+    demo_keywords=("summar",),
 )
 def make_ideas_summarize(config: dict[str, Any]):
     max_words = config["maxWords"]
 
     @tool(name="ideas_summarize")
     def summarize_ideas(idea_ids: list[str]) -> list[dict]:
-        """Resume el contenido de las ideas indicadas.
+        """Summarize the content of the given ideas.
 
         Args:
-            idea_ids: Identificadores de las ideas a resumir.
+            idea_ids: Ids of the ideas to summarize.
         """
         out = []
         for idea_id in idea_ids:

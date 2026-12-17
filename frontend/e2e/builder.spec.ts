@@ -45,13 +45,13 @@ test('build, configure, save, reload and run an agent', async ({ page }) => {
   await expect(page.getByTestId('node-n2')).toHaveClass(/invalid/);
   await expect(page.getByTestId('node-n3')).toHaveClass(/invalid/);
   await page.getByTestId('node-n2').click();
-  await page.locator('app-config-panel textarea').fill('Clasifica ideas');
+  await page.locator('app-config-panel textarea').fill('Classify ideas');
   await page.getByTestId('node-n3').click();
   await page.locator('app-config-panel select').first().selectOption({ label: 'c9' });
   await expect(page.getByTestId('node-n2')).not.toHaveClass(/invalid/);
   await expect(page.getByTestId('node-n3')).not.toHaveClass(/invalid/);
 
-  await page.getByTestId('agent-name').fill('E2E agente');
+  await page.getByTestId('agent-name').fill('E2E agent');
   await page.getByTestId('save').click();
   await page.waitForURL(/\/agents\/agt_/);
 
@@ -64,21 +64,21 @@ test('build, configure, save, reload and run an agent', async ({ page }) => {
   expect(await definitionJson(page)).toEqual(saved); // round-trip
 
   await page.getByTestId('tab-run').click();
-  await page.getByTestId('run-input').fill('Busca ideas sobre energía y etiquétalas');
+  await page.getByTestId('run-input').fill('Search ideas about energy and tag them');
   await page.getByTestId('run-send').click();
   await expect(page.locator('app-run-panel .msg.tool')).toHaveCount(2, { timeout: 20_000 });
   await expect(page.getByTestId('run-send')).toBeVisible({ timeout: 20_000 }); // run finished
   await expect(page.getByTestId('node-n3')).toHaveClass(/run-done/);
   await expect(page.getByTestId('node-n4')).toHaveClass(/run-done/);
-  await expect(page.locator('app-run-panel .msg.agent').last()).toContainText('Usé 2 herramienta');
+  await expect(page.locator('app-run-panel .msg.agent').last()).toContainText('Used 2 tool');
 });
 
 test('multi-agent example runs agents in order', async ({ page }) => {
   await page.goto('/');
-  await page.getByLabel('Cargar ejemplo').selectOption({ index: 2 });
+  await page.getByLabel('Load example').selectOption({ index: 2 });
   await expect(page.getByTestId('node-n7')).toBeVisible();
   await page.getByTestId('tab-run').click();
-  await page.getByTestId('run-input').fill('Busca ideas sobre energía, etiquétalas y envía un email');
+  await page.getByTestId('run-input').fill('Search ideas about energy, tag them and send an email');
   await page.getByTestId('run-send').click();
   await expect(page.getByTestId('run-send')).toBeVisible({ timeout: 30_000 });
   for (const id of ['n2', 'n3', 'n4', 'n5', 'n6', 'n7']) {

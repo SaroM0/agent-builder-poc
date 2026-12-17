@@ -3,8 +3,8 @@ from app.catalog.tools.utility import safe_eval
 
 def test_health_and_ping(client):
     assert client.get("/api/health").json()["status"] == "ok"
-    reply = client.post("/api/ping-agent", json={"message": "hola", "model": "demo"}).json()["reply"]
-    assert "hola" in reply
+    reply = client.post("/api/ping-agent", json={"message": "hello", "model": "demo"}).json()["reply"]
+    assert "hello" in reply
 
 
 def test_list_is_light(client):

@@ -23,7 +23,7 @@ export class GraphStore {
   private readonly catalog = inject(ToolCatalogService);
 
   readonly agentId = signal<string | undefined>(undefined);
-  readonly name = signal('Nuevo agente');
+  readonly name = signal('New agent');
   readonly nodes = signal<GraphNode[]>([]);
   readonly connections = signal<GraphConnection[]>([]);
   readonly selectedNodeId = signal<string | null>(null);
@@ -65,7 +65,7 @@ export class GraphStore {
 
   reset(): void {
     this.agentId.set(undefined);
-    this.name.set('Nuevo agente');
+    this.name.set('New agent');
     this.nodes.set([]);
     this.connections.set([]);
     this.clearSelection();
@@ -82,7 +82,7 @@ export class GraphStore {
     this.connections.set(state.connections);
     this.clearSelection();
     this.serverIssues.set(
-      missing.map((m) => ({ message: `El tipo ${m} ya no existe en el catálogo` })),
+      missing.map((m) => ({ message: `Type ${m} no longer exists in the catalog` })),
     );
     this.dirty.set(false);
   }
@@ -124,20 +124,20 @@ export class GraphStore {
   connect(source: string, target: string): string | null {
     const [srcNodeId, srcPortId] = splitConnector(source);
     const [dstNodeId, dstPortId] = splitConnector(target);
-    if (srcNodeId === dstNodeId) return 'Un nodo no puede conectarse consigo mismo';
+    if (srcNodeId === dstNodeId) return 'A node cannot connect to itself';
     const out = this.port(srcNodeId, srcPortId, 'outputs');
     const inp = this.port(dstNodeId, dstPortId, 'inputs');
-    if (!out || !inp) return 'Puerto desconocido';
-    if (out.dataType !== inp.dataType) return `No se puede conectar ${out.dataType} → ${inp.dataType}`;
+    if (!out || !inp) return 'Unknown port';
+    if (out.dataType !== inp.dataType) return `Cannot connect ${out.dataType} → ${inp.dataType}`;
     const id = connectionId(source, target);
     const current = this.connections();
-    if (current.some((c) => c.id === id)) return 'Esa conexión ya existe';
+    if (current.some((c) => c.id === id)) return 'That connection already exists';
     if (!inp.multiple && current.some((c) => c.target === target)) {
       return inp.dataType === 'tool'
-        ? 'Esta herramienta ya está conectada a un agente'
-        : 'Esa entrada ya tiene una conexión';
+        ? 'This tool is already attached to an agent'
+        : 'That input already has a connection';
     }
-    if (inp.dataType === 'flow' && createsCycle(current, srcNodeId, dstNodeId)) return 'La conexión crearía un ciclo';
+    if (inp.dataType === 'flow' && createsCycle(current, srcNodeId, dstNodeId)) return 'The connection would create a cycle';
     this.connections.set([...current, { id, source, target, dataType: out.dataType }]);
     this.touch();
     return null;

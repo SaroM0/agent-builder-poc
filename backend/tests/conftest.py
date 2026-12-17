@@ -10,12 +10,12 @@ from app.main import app
 
 SAMPLE = {
     "schemaVersion": 1,
-    "name": "Triage de ideas",
+    "name": "Idea triage",
     "nodes": [
         {"id": "n1", "type": "trigger.manual", "version": 1, "config": {}},
         {
             "id": "n2", "type": "agent.llm", "version": 1,
-            "config": {"model": "demo", "instructions": "Clasifica la idea y detecta duplicados", "temperature": 0.2},
+            "config": {"model": "demo", "instructions": "Classify the idea and detect duplicates", "temperature": 0.2},
             "tools": ["n3", "n4"],
         },
         {"id": "n3", "type": "ideas.search", "version": 1, "config": {"challenge": "c9", "limit": 10}},

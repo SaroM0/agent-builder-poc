@@ -137,19 +137,19 @@ export function configProblems(schema: JsonSchema | undefined, config: Record<st
   const props: Record<string, JsonSchema> = schema['properties'] ?? {};
   for (const key of (schema['required'] as string[] | undefined) ?? []) {
     const v = config[key];
-    if (v === undefined || v === null || v === '') problems.push(`${props[key]?.['title'] ?? key} es obligatorio`);
+    if (v === undefined || v === null || v === '') problems.push(`${props[key]?.['title'] ?? key} is required`);
   }
   for (const [key, prop] of Object.entries(props)) {
     const v = config[key];
     if (v === undefined || v === null || v === '') continue;
     const title = prop['title'] ?? key;
-    if (prop['enum'] && !(prop['enum'] as unknown[]).includes(v)) problems.push(`${title}: valor no permitido`);
+    if (prop['enum'] && !(prop['enum'] as unknown[]).includes(v)) problems.push(`${title}: value not allowed`);
     if (typeof v === 'number') {
-      if (prop['minimum'] !== undefined && v < prop['minimum']) problems.push(`${title}: mínimo ${prop['minimum']}`);
-      if (prop['maximum'] !== undefined && v > prop['maximum']) problems.push(`${title}: máximo ${prop['maximum']}`);
+      if (prop['minimum'] !== undefined && v < prop['minimum']) problems.push(`${title}: minimum ${prop['minimum']}`);
+      if (prop['maximum'] !== undefined && v > prop['maximum']) problems.push(`${title}: maximum ${prop['maximum']}`);
     }
     if (typeof v === 'string' && prop['pattern'] && !new RegExp(prop['pattern']).test(v)) {
-      problems.push(`${title}: formato inválido`);
+      problems.push(`${title}: invalid format`);
     }
   }
   return problems;

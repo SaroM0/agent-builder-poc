@@ -14,14 +14,14 @@ const kindOf = (type: string) => KINDS[type];
 const SAMPLE: AgentDefinition = {
   schemaVersion: 1,
   id: 'agt_123',
-  name: 'Triage de ideas',
+  name: 'Idea triage',
   nodes: [
     { id: 'n1', type: 'trigger.manual', version: 1, config: {} },
     {
       id: 'n2',
       type: 'agent.llm',
       version: 1,
-      config: { model: 'default', instructions: 'Clasifica la idea y detecta duplicados', temperature: 0.2 },
+      config: { model: 'default', instructions: 'Classify the idea and detect duplicates', temperature: 0.2 },
       tools: ['n3', 'n4'],
     },
     { id: 'n3', type: 'ideas.search', version: 1, config: { challenge: 'c9', limit: 10 } },
@@ -92,16 +92,16 @@ describe('helpers', () => {
       required: ['challenge'],
       properties: {
         challenge: { type: 'string', title: 'Challenge', enum: ['c9'] },
-        limit: { type: 'integer', title: 'Límite', minimum: 1, maximum: 5 },
+        limit: { type: 'integer', title: 'Limit', minimum: 1, maximum: 5 },
         credentialId: { type: 'string', pattern: '^cred_[a-z0-9]+$' },
       },
     };
     expect(configProblems(schema, { challenge: 'c9', limit: 3 })).toEqual([]);
     expect(configProblems(schema, { limit: 9, credentialId: 'secret!' })).toEqual([
-      'Challenge es obligatorio',
-      'Límite: máximo 5',
-      'credentialId: formato inválido',
+      'Challenge is required',
+      'Limit: maximum 5',
+      'credentialId: invalid format',
     ]);
-    expect(configProblems(schema, { challenge: 'zz' })).toEqual(['Challenge: valor no permitido']);
+    expect(configProblems(schema, { challenge: 'zz' })).toEqual(['Challenge: value not allowed']);
   });
 });

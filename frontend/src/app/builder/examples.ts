@@ -2,51 +2,51 @@ import { AgentDefinition } from '../core/models';
 
 export const EXAMPLES: { label: string; definition: AgentDefinition }[] = [
   {
-    label: 'Triage de ideas (1 agente)',
+    label: 'Idea triage (1 agent)',
     definition: {
       schemaVersion: 1,
-      name: 'Triage de ideas',
+      name: 'Idea triage',
       nodes: [
-        { id: 'n1', type: 'trigger.manual', version: 1, config: { placeholder: 'Busca ideas sobre energía y etiquétalas' } },
+        { id: 'n1', type: 'trigger.manual', version: 1, config: { placeholder: 'Search ideas about energy and tag them' } },
         {
           id: 'n2',
           type: 'agent.llm',
           version: 1,
-          config: { model: 'default', instructions: 'Clasifica la idea y detecta duplicados', temperature: 0.2 },
+          config: { model: 'default', instructions: 'Classify the idea and detect duplicates', temperature: 0.2 },
           tools: ['n3', 'n4'],
         },
         { id: 'n3', type: 'ideas.search', version: 1, config: { challenge: 'c9', limit: 10 } },
-        { id: 'n4', type: 'ideas.tag', version: 1, config: { allowedTags: ['energía', 'sostenibilidad', 'personas', 'costos'] } },
+        { id: 'n4', type: 'ideas.tag', version: 1, config: { allowedTags: ['energy', 'sustainability', 'people', 'costs'] } },
       ],
       edges: [{ from: 'n1:out', to: 'n2:in' }],
       ui: { positions: { n1: [80, 120], n2: [360, 110], n3: [260, 330], n4: [500, 330] } },
     },
   },
   {
-    label: 'Investigar → etiquetar → avisar (3 agentes)',
+    label: 'Research → tag → notify (3 agents)',
     definition: {
       schemaVersion: 1,
-      name: 'Pipeline multi-agente',
+      name: 'Multi-agent pipeline',
       nodes: [
-        { id: 'n1', type: 'trigger.manual', version: 1, config: { placeholder: 'Busca ideas sobre energía, etiquétalas y envía un email' } },
+        { id: 'n1', type: 'trigger.manual', version: 1, config: { placeholder: 'Search ideas about energy, tag them and send an email' } },
         {
           id: 'n2', type: 'agent.llm', version: 1,
-          config: { model: 'default', instructions: 'Investigador: encuentra ideas relevantes.', temperature: 0.2 },
+          config: { model: 'default', instructions: 'Researcher: find relevant ideas.', temperature: 0.2 },
           tools: ['n3'],
         },
         { id: 'n3', type: 'ideas.search', version: 1, config: { challenge: 'c9', limit: 5 } },
         {
           id: 'n4', type: 'agent.llm', version: 1,
-          config: { model: 'default', instructions: 'Clasificador: etiqueta las ideas encontradas.', temperature: 0.2 },
+          config: { model: 'default', instructions: 'Classifier: tag the ideas that were found.', temperature: 0.2 },
           tools: ['n5'],
         },
-        { id: 'n5', type: 'ideas.tag', version: 1, config: { allowedTags: ['energía', 'sostenibilidad', 'costos'] } },
+        { id: 'n5', type: 'ideas.tag', version: 1, config: { allowedTags: ['energy', 'sustainability', 'costs'] } },
         {
           id: 'n6', type: 'agent.llm', version: 1,
-          config: { model: 'default', instructions: 'Notificador: envía un resumen por email.', temperature: 0.2 },
+          config: { model: 'default', instructions: 'Notifier: send a summary by email.', temperature: 0.2 },
           tools: ['n7'],
         },
-        { id: 'n7', type: 'notify.email', version: 1, config: { to: 'equipo@example.com', credentialId: 'cred_demo' } },
+        { id: 'n7', type: 'notify.email', version: 1, config: { to: 'team@example.com', credentialId: 'cred_demo' } },
       ],
       edges: [
         { from: 'n1:out', to: 'n2:in' },

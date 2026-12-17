@@ -5,29 +5,29 @@ from __future__ import annotations
 import unicodedata
 
 IDEAS: list[dict] = [
-    {"id": "idea-1", "challenge": "c9", "title": "Paneles solares en los techos de las oficinas",
-     "body": "Instalar paneles solares para reducir el consumo eléctrico y la factura de energía."},
-    {"id": "idea-2", "challenge": "c9", "title": "Sensores de presencia para la iluminación",
-     "body": "Apagar luces automáticamente en salas vacías para ahorrar energía."},
-    {"id": "idea-3", "challenge": "c9", "title": "Energía solar compartida con vecinos",
-     "body": "Vender el excedente de energía solar a los edificios cercanos."},
-    {"id": "idea-4", "challenge": "c9", "title": "Bicicletas eléctricas para el personal",
-     "body": "Flota de bicicletas eléctricas para trayectos cortos y menos emisiones."},
-    {"id": "idea-5", "challenge": "c12", "title": "Onboarding con mentores",
-     "body": "Asignar un mentor a cada persona nueva durante sus primeros tres meses."},
-    {"id": "idea-6", "challenge": "c12", "title": "Portal de bienestar",
-     "body": "Un portal con recursos de salud mental, deporte y nutrición."},
-    {"id": "idea-7", "challenge": "c9", "title": "Calefacción con bomba de calor",
-     "body": "Sustituir las calderas de gas por bombas de calor de alta eficiencia energética."},
-    {"id": "idea-8", "challenge": "c12", "title": "Viernes sin reuniones",
-     "body": "Bloquear los viernes para trabajo profundo sin reuniones internas."},
+    {"id": "idea-1", "challenge": "c9", "title": "Solar panels on office rooftops",
+     "body": "Install solar panels to cut electricity use and the energy bill."},
+    {"id": "idea-2", "challenge": "c9", "title": "Presence sensors for lighting",
+     "body": "Switch lights off automatically in empty rooms to save energy."},
+    {"id": "idea-3", "challenge": "c9", "title": "Shared solar energy with neighbours",
+     "body": "Sell surplus solar energy to nearby buildings."},
+    {"id": "idea-4", "challenge": "c9", "title": "Electric bikes for staff",
+     "body": "A fleet of electric bikes for short trips and fewer emissions."},
+    {"id": "idea-5", "challenge": "c12", "title": "Onboarding with mentors",
+     "body": "Assign a mentor to every new hire for their first three months."},
+    {"id": "idea-6", "challenge": "c12", "title": "Wellbeing portal",
+     "body": "A portal with mental health, sport and nutrition resources."},
+    {"id": "idea-7", "challenge": "c9", "title": "Heat pump heating",
+     "body": "Replace gas boilers with high-efficiency heat pumps to save energy."},
+    {"id": "idea-8", "challenge": "c12", "title": "Meeting-free Fridays",
+     "body": "Block Fridays for deep work with no internal meetings."},
 ]
 
 TAG_RULES: dict[str, tuple[str, ...]] = {
-    "energía": ("energ", "solar", "eléctric", "electric", "calor"),
-    "sostenibilidad": ("solar", "emision", "bicicleta", "eficien", "ahorr"),
-    "personas": ("mentor", "personal", "bienestar", "salud", "reunion"),
-    "costos": ("factura", "ahorr", "vender", "reducir"),
+    "energy": ("energy", "solar", "electric", "heat"),
+    "sustainability": ("solar", "emission", "bike", "efficien", "save"),
+    "people": ("mentor", "staff", "hire", "wellbeing", "health", "meeting"),
+    "costs": ("bill", "save", "sell", "cut"),
 }
 
 

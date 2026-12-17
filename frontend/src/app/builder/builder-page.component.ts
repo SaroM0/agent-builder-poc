@@ -58,7 +58,7 @@ export class BuilderPageComponent {
   }
 
   protected async newAgent(): Promise<void> {
-    if (this.store.dirty() && !confirm('Hay cambios sin guardar. ¿Descartarlos?')) return;
+    if (this.store.dirty() && !confirm('You have unsaved changes. Discard them?')) return;
     this.store.reset();
     this.run.clear();
     await this.router.navigate(['/']);
@@ -66,13 +66,13 @@ export class BuilderPageComponent {
 
   protected async openAgent(id: string): Promise<void> {
     if (!id || id === this.store.agentId()) return;
-    if (this.store.dirty() && !confirm('Hay cambios sin guardar. ¿Descartarlos?')) return;
+    if (this.store.dirty() && !confirm('You have unsaved changes. Discard them?')) return;
     this.run.clear();
     await this.router.navigate(['/agents', id]);
   }
 
   protected async loadExample(index: number): Promise<void> {
-    if (this.store.dirty() && !confirm('Hay cambios sin guardar. ¿Descartarlos?')) return;
+    if (this.store.dirty() && !confirm('You have unsaved changes. Discard them?')) return;
     await this.router.navigate(['/']);
     this.run.clear();
     await this.store.load(structuredClone(this.examples[index].definition));
@@ -82,7 +82,7 @@ export class BuilderPageComponent {
 
   protected async deleteAgent(): Promise<void> {
     const id = this.store.agentId();
-    if (id && confirm('¿Eliminar este agente?')) await this.persistence.remove(id);
+    if (id && confirm('Delete this agent?')) await this.persistence.remove(id);
   }
 
   protected async copyJson(): Promise<void> {

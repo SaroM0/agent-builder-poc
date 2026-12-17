@@ -31,16 +31,16 @@ export class AgentPersistenceService {
     try {
       const saved = await this.api.saveAgent(this.store.definition());
       this.store.markSaved(saved);
-      this.status.set({ kind: 'ok', text: 'Guardado' });
+      this.status.set({ kind: 'ok', text: 'Saved' });
       await this.router.navigate(['/agents', saved.id], { replaceUrl: true });
       void this.refreshList();
       return saved.id ?? null;
     } catch (err) {
       if (err instanceof DefinitionInvalidError) {
         this.store.serverIssues.set(err.issues);
-        this.status.set({ kind: 'error', text: `No se pudo guardar: ${err.issues.length} problema(s)` });
+        this.status.set({ kind: 'error', text: `Could not save: ${err.issues.length} issue(s)` });
       } else {
-        this.status.set({ kind: 'error', text: 'Error de red al guardar' });
+        this.status.set({ kind: 'error', text: 'Network error while saving' });
       }
       return null;
     } finally {
@@ -54,7 +54,7 @@ export class AgentPersistenceService {
       this.status.set(null);
       return true;
     } catch {
-      this.status.set({ kind: 'error', text: `No se encontró el agente ${id}` });
+      this.status.set({ kind: 'error', text: `Agent ${id} not found` });
       return false;
     }
   }

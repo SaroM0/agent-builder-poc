@@ -110,7 +110,7 @@ class ScriptedModel(_FakeModelBase):
 
     async def stream(self, messages, tool_specs=None, system_prompt=None, **kwargs) -> AsyncIterable[dict]:
         self.calls.append({"messages": messages, "tool_specs": tool_specs, "system_prompt": system_prompt})
-        turn = self.turns.pop(0) if self.turns else "(sin más turnos)"
+        turn = self.turns.pop(0) if self.turns else "(no more turns)"
         async for ev in self._emit_turn(turn):
             yield ev
 
@@ -135,7 +135,7 @@ class DemoModel(_FakeModelBase):
 
     @staticmethod
     def _topic(prompt: str) -> str:
-        m = re.search(r"\b(?:sobre|about|de)\s+(.+?)(?:\s+y\s+|\s+and\s+|[,.;]|$)", prompt, re.IGNORECASE)
+        m = re.search(r"\b(?:about|on|for)\s+(.+?)(?:\s+and\s+|[,.;]|$)", prompt, re.IGNORECASE)
         return (m.group(1) if m else prompt).strip()
 
     def _args(self, spec: dict, prompt: str, results: list[tuple[str, Any]]) -> dict:
@@ -153,7 +153,7 @@ class DemoModel(_FakeModelBase):
                 exprs = sorted(re.findall(r"[\d\s+\-*/().]{3,}", prompt), key=len)
                 args[prop] = exprs[-1].strip() if exprs else "0"
             elif prop == "subject":
-                args[prop] = "Resultado del agente"
+                args[prop] = "Agent result"
             elif prop == "body":
                 args[prop] = self._summary(results) or prompt
             elif prop in required:
@@ -180,14 +180,14 @@ class DemoModel(_FakeModelBase):
             name = pending[0]
             turn: str | dict | list = {"tool": name, "input": self._args(specs[name], prompt, results)}
         elif results:
-            turn = f"Listo (modelo demo). Usé {len(results)} herramienta(s):\n{self._summary(results)}"
+            turn = f"Done (demo model). Used {len(results)} tool(s):\n{self._summary(results)}"
         else:
-            role = (system_prompt or "").strip().splitlines()[0][:160] if system_prompt else "asistente"
-            available = ", ".join(specs) or "ninguna"
+            role = (system_prompt or "").strip().splitlines()[0][:160] if system_prompt else "assistant"
+            available = ", ".join(specs) or "none"
             turn = (
-                f"Hola, soy el modelo demo actuando como «{role}». "
-                f"Recibí: «{prompt[:300]}». Herramientas disponibles: {available}. "
-                "Ninguna coincide con la petición, así que respondo sin llamarlas."
+                f"Hi, I am the demo model acting as \"{role}\". "
+                f"I received: \"{prompt[:300]}\". Available tools: {available}. "
+                "None of them matches the request, so I answer without calling any."
             )
         async for ev in self._emit_turn(turn):
             yield ev

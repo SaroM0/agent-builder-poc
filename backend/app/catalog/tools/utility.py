@@ -27,34 +27,34 @@ SENT_EMAILS: list[dict[str, Any]] = []
 @register(
     type="notify.email",
     version=1,
-    name="Enviar email",
-    category="Notificaciones",
+    name="Send email",
+    category="Notifications",
     icon="mail",
-    description="Envía un email (mock: solo lo registra en el log)",
+    description="Sends an email (mock: only logs it)",
     config_schema={
         "type": "object",
         "required": ["to"],
         "properties": {
-            "to": {"type": "string", "title": "Destinatario", "format": "email"},
+            "to": {"type": "string", "title": "Recipient", "format": "email"},
             "credentialId": {
                 "type": "string",
-                "title": "Credencial SMTP",
-                "description": "Referencia a una credencial; nunca el secreto",
+                "title": "SMTP credential",
+                "description": "Reference to a credential, never the secret itself",
                 "pattern": "^cred_[a-z0-9]+$",
                 "default": "cred_demo",
             },
         },
     },
-    demo_keywords=("email", "correo", "envia", "notifica", "avisa"),
+    demo_keywords=("email", "mail", "notify"),
 )
 def make_notify_email(config: dict[str, Any]):
     @tool(name="notify_email")
     def send_email(subject: str, body: str) -> dict:
-        """Envía un email al destinatario configurado.
+        """Send an email to the configured recipient.
 
         Args:
-            subject: Asunto del email.
-            body: Cuerpo del email en texto plano.
+            subject: Email subject.
+            body: Plain-text email body.
         """
         msg = {"to": config.get("to"), "subject": subject, "body": body, "credentialId": config.get("credentialId")}
         SENT_EMAILS.append(msg)
@@ -101,27 +101,27 @@ def safe_eval(expression: str) -> float:
 @register(
     type="calculator",
     version=1,
-    name="Calculadora",
-    category="Utilidades",
+    name="Calculator",
+    category="Utilities",
     icon="calculate",
-    description="Evalúa expresiones aritméticas",
+    description="Evaluates arithmetic expressions",
     config_schema={
         "type": "object",
         "properties": {
-            "precision": {"type": "integer", "title": "Decimales", "minimum": 0, "maximum": 12, "default": 4},
+            "precision": {"type": "integer", "title": "Decimals", "minimum": 0, "maximum": 12, "default": 4},
         },
     },
-    demo_keywords=("calcula", "cuanto", "calculate", "suma", "multiplica"),
+    demo_keywords=("calculat", "compute"),
 )
 def make_calculator(config: dict[str, Any]):
     precision = config["precision"]
 
     @tool(name="calculator")
     def calculator(expression: str) -> dict:
-        """Evalúa una expresión aritmética, por ejemplo "(2 + 3) * sqrt(16)".
+        """Evaluate an arithmetic expression, e.g. "(2 + 3) * sqrt(16)".
 
         Args:
-            expression: Expresión con números, + - * / // % **, paréntesis, pi, e, sqrt, log, sin, cos, abs, round.
+            expression: Numbers, + - * / // % **, parentheses, pi, e, sqrt, log, sin, cos, abs, round.
         """
         try:
             value = safe_eval(expression)
@@ -135,27 +135,27 @@ def make_calculator(config: dict[str, Any]):
 @register(
     type="current_time",
     version=1,
-    name="Hora actual",
-    category="Utilidades",
+    name="Current time",
+    category="Utilities",
     icon="schedule",
-    description="Devuelve la fecha y hora actual en una zona horaria",
+    description="Returns the current date and time in a timezone",
     config_schema={
         "type": "object",
         "properties": {
-            "timezone": {"type": "string", "title": "Zona horaria", "default": "UTC"},
+            "timezone": {"type": "string", "title": "Timezone", "default": "UTC"},
         },
     },
-    demo_keywords=("hora", "fecha", "time", "hoy", "today"),
+    demo_keywords=("time", "date", "today"),
 )
 def make_current_time(config: dict[str, Any]):
     default_tz = config["timezone"]
 
     @tool(name="current_time")
     def current_time(timezone: str | None = None) -> str:
-        """Devuelve la fecha y hora actual en formato ISO 8601.
+        """Return the current date and time in ISO 8601 format.
 
         Args:
-            timezone: Zona horaria IANA opcional (por ejemplo "Europe/Madrid"); si falta se usa la configurada.
+            timezone: Optional IANA timezone (e.g. "Europe/Madrid"); defaults to the configured one.
         """
         try:
             tz = ZoneInfo(timezone or default_tz)

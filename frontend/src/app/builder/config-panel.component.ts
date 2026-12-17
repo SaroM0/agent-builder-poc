@@ -15,7 +15,7 @@ import { GraphStore } from './graph.store';
   template: `
     @let node = store.selectedNode();
     @if (!node) {
-      <p class="text-body-secondary small p-3">Selecciona un nodo para configurarlo.</p>
+      <p class="text-body-secondary small p-3">Select a node to configure it.</p>
     } @else {
       @let detail = store.detailOf(node);
       <div class="p-3">
@@ -36,7 +36,7 @@ import { GraphStore } from './graph.store';
         }
 
         @if (loadingDetail()) {
-          <p class="small text-body-secondary">Cargando esquema…</p>
+          <p class="small text-body-secondary">Loading schema…</p>
         } @else if (fields().length) {
           <form [formGroup]="form">
             <formly-form [form]="form" [fields]="fields()" [model]="model()" (modelChange)="onChange($event)" />
@@ -45,11 +45,11 @@ import { GraphStore } from './graph.store';
 
         @if (detail?.inputSchema; as input) {
           <details class="mt-3 small">
-            <summary>Argumentos que rellena el LLM (inputSchema)</summary>
+            <summary>Arguments filled by the LLM (inputSchema)</summary>
             <pre class="bg-body-tertiary p-2 rounded mt-2">{{ json(input) }}</pre>
           </details>
         }
-        <button class="btn btn-sm btn-outline-danger mt-3" (click)="store.removeNode(node.id)">Eliminar nodo</button>
+        <button class="btn btn-sm btn-outline-danger mt-3" (click)="store.removeNode(node.id)">Delete node</button>
       </div>
     }
   `,
